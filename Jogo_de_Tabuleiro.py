@@ -1,7 +1,6 @@
 import os
 import subprocess
-
-
+import time
 import random
 
 def titulo():
@@ -21,7 +20,7 @@ def menu():
     return c
 
 def placarDentoJogo(passo1 ,passo2):
-    print("Casa do jogador 1 : {0}\n\nCasado jogador 2 : {1}".format(passo1,passo2))
+    print("Casa do jogador 1 : {0}\n\nCasado jogador 2 : {1}\n".format(passo1,passo2))
 
 def rolaDado(min ,max):
     reposta = "G"
@@ -36,9 +35,22 @@ def rolaDado(min ,max):
 
     return d
 
-def efeitoCasa(vC):
-    if vC == 1:
-        print(" ")
+def efeitoCasa(valorCasa,jogado):
+    retor=0
+    if valorCasa == 1:
+        print("Tomar um Chimarrão jogador {0},para esquentar no Rio Grande do Sul.".format(jogado) )
+
+    elif valorCasa == 2:
+        print("\n jogador {0} chegou ao Piauí .".format(jogado))
+        print("\nAvance para Minas Gerais (5 casa ).\n")
+        retor == 3
+
+    elif valorCasa == 3:
+        print("O Jogador {} Chegou a Goiás.Seu dado teve contato com césio-137".format(jogado))
+        print("\nJogue um dado 3 lado(1 a 3) para tirar a radiação")
+        retor = rolaDado(1,3)
+
+    return retor
 
 def inicioJogo():
 
@@ -48,8 +60,10 @@ def inicioJogo():
     while passo1<25  and passo2<25:
 
         passo1 += rolaDado(1,6)
-
-        placarDentoJogo(passo1,passo2)     
+        placarDentoJogo(passo1,passo2) 
+        time.sleep(1.5) 
+        passo1 += efeitoCasa(passo1,1)
+        placarDentoJogo(passo1,passo2)
 
 
 controle = 0
