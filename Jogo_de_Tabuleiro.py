@@ -24,7 +24,15 @@ def placarDentoJogo(passo1 ,passo2):
     print("Casa do jogador 1 : {0}\n\nCasado jogador 2 : {1}".format(passo1,passo2))
 
 def rolaDado(min ,max):
-    d = int(random.randint(min,max))
+    reposta = "G"
+
+    while(reposta.upper() != "D" ):     
+        reposta = input("Digite D para rola do dado :")
+
+        if(reposta.upper() != "D" ):
+            print("Valor invalido\n")
+        else:
+            d = random.randint(min,max)
 
     return d
 
@@ -32,16 +40,16 @@ def efeitoCasa(vC):
     if vC == 1:
         print(" ")
 
-def inicioJogo() :
+def inicioJogo():
 
-    passo1  = 0
-    passo2  = 0
+    passo1  = int(0)
+    passo2  = int(0)
 
-    while (passo1 or passo2) <25:
-        p= rolaDado(1,6)
-        passo1 += p
-        placarDentoJogo(passo1,passo2)
-        passo1 = efeitoCasa(passo1)
+    while passo1<25  and passo2<25:
+
+        passo1 += rolaDado(1,6)
+
+        placarDentoJogo(passo1,passo2)     
 
 
 controle = 0
