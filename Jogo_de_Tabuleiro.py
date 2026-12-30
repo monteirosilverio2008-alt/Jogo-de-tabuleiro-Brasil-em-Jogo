@@ -9,7 +9,7 @@ def titulo():
     print("="*30)
 
 def limparTela():
-    os.system("cls")
+    os.system("cls" if os.name == "nt" else "clear")
 
 def menu():
     print("Escolha uma opção:")
@@ -35,7 +35,7 @@ def rolaDado(min ,max):
 
     return d
 
-def efeitoCasa(valorCasa,jogado):
+def efeitoCasa(valorCasa,jogado,C):
     retor=0
     if valorCasa == 1:
         print("Tomar um Chimarrão jogador {0},para esquentar no Rio Grande do Sul.".format(jogado) )
@@ -43,7 +43,7 @@ def efeitoCasa(valorCasa,jogado):
     elif valorCasa == 2:
         print("\n jogador {0} chegou ao Piauí .".format(jogado))
         print("\nAvance para Minas Gerais (5 casa ).\n")
-        retor == 3
+        retor = 3
 
     elif valorCasa == 3:
         print("O Jogador {} Chegou a Goiás.Seu dado teve contato com césio-137".format(jogado) )
@@ -56,15 +56,23 @@ def efeitoCasa(valorCasa,jogado):
         retor = 1
 
     elif valorCasa == 5:
-        print("Jogador {} Chegou à terra do café e pão de queijo: Minas Gerais.".fromat(jogado) )
+        print("Jogador {} Chegou à terra do café e pão de queijo: Minas Gerais.".format(jogado) )
         print("\nJogue o dado novamente")
         retor=rolaDado(1,6)
 
     elif valorCasa == 6:
         print("Após Jogador {} Chegou em São Paulo e inalou muita fumaça.".format(jogado) ) 
-        print("\nRetorne um número de casas aleatória(1d6)\n")
+        print("\nRetorne um número de casas aleatória(1d6)")
         retor = -(rolaDado(1,6))
 
+    elif valorCasa == 7 and C == 1:
+            print("Jogador {} Chegou ao Espírito Santo e foi ao show de rock do ROBERTO CARLOS.".fromat(jogado) )
+            print("\nAgora fica um turno sem jogar.\n")
+
+    elif valorCasa == 8:
+            print("Parabéns, Jogador {} Chegou ao Paraná, onde fica a Usina Hidrelétrica de Itaipu.".format(jogado) )
+            print("\nSe o dado ficar energizado, jogue uma rodada 1d12.")
+            retor = (rolaDado(1,12))
 
     return retor
 
@@ -72,21 +80,33 @@ def inicioJogo():
 
     passo1  = int(0)
     passo2  = int(0)
+    turnoPerdido = 0
 
     placarDentoJogo(passo1,passo2) 
     time.sleep(2)
 
     while passo1<25  and passo2<25:
+        
+            passo1 += rolaDado(1,6)
+            placarDentoJogo(passo1,passo2) 
+            
+            limparTela()
 
-        passo1 += rolaDado(1,6)
-        placarDentoJogo(passo1,passo2) 
-        time.sleep(1.5) 
-        limparTela()
+            passo1 += efeitoCasa(passo1,1,turnoPerdido )
+            placarDentoJogo(passo1,passo2)
 
-        passo1 += efeitoCasa(passo1,1)
-        placarDentoJogo(passo1,passo2)
-        time.sleep(1.5)
-        limparTela()
+            time.sleep(1.5)
+            limparTela()
+            #Efeito da casa 7
+            if passo1 == 7 and turnoPerdido == 0:
+                print("Você perdeu esta rodada!")
+                turnoPerdido+=1
+                time.sleep(1.5)
+
+            elif turnoPerdido > 0:
+                turnoPerdido-=1
+            
+
 
 controle = 0
 limparTela()
