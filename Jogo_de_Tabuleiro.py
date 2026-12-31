@@ -1,5 +1,4 @@
 import os
-import subprocess
 import time
 import random
 
@@ -114,8 +113,8 @@ def efeitoCasa(valorCasa,jogado):
 
     elif valorCasa == 16:
             print("Jogador {} chegou ao maior de todos os estados Amazônia.".format(jogado))
-            print("jogue o dado novamente")
-            retor = -2 
+            print("Avance 3 casas.")
+            retor = 3 
 
     elif valorCasa == 17:
         print("Jogador {} chegou a Alagoas .".format(jogado) )
@@ -168,9 +167,9 @@ def semJogarRoude(valorCasa,Jodador):
         print("Jogador {} Chegou a Sergipe, o estado que queria ser um jipe. ".format(Jodador))
         print("Por ele não ser um jipe, espere uma rodada.")
         
-        return 1
-    else:
         return 2
+    else:
+        return 0
 
 
 
@@ -189,92 +188,99 @@ def inicioJogo():
 
     while passo1<25  and passo2<25:
         #Para reduzi
-        if para1 > 0:
-            para1 -= 1
+        if passo2 <25:
+            if para1 > 0 :
+                print("Jogador 1 perdeu este turno!")
+                para1 -= 1
 
-        if para1 == 0:
-            passo1 += rolaDado(1,6)
-            placarDentoJogo(passo1,passo2) 
+            else :
+                passo1 += rolaDado(1,6)
+                placarDentoJogo(passo1,passo2) 
         
+                limparTela()
+                if passo1 not in (7, 10, 18, 24):
+                    passo1 += efeitoCasa(passo1,1)
+
+                elif passo1 == 7 or passo1 == 24 :
+                    para1= semJogarRoude(passo1,1)
+
+                elif passo1 == 10: 
+                    print("Jogador 2 Chegou ao Carnaval do Rio de Janeiro após tomar uma e convidar Jogador 1")
+                    print("Trocar de lugar entre os jogadores.")
+
+                    als = passo1
+                    passo1 = passo2
+                    passo2 = als
+            
+                elif passo1 == 18:
+                    print("Jogador 1 Chegou à Bahia, Terra da arte.")
+                    print("Por isso, cante ou volte duas casas.\n(S)Sim, eu canto(N)Não \n:")
+                    R = input ()
+            
+                    if R.upper() == "S":
+                        print("Pode continua")
+                    elif R.upper() =="N":
+                        print("Que pena")
+                        passo1 -= 2
+            
+                    else:
+                        print("Se escapou da Bahia e teve que ir para Minas Gerais.(5)")
+                        passo1 = 5
+
+            placarDentoJogo(passo1,passo2)
+
+            time.sleep(1.5)
             limparTela()
-            if passo1 not in (7, 10, 18, 24):
-                passo1 += efeitoCasa(passo1,1)
 
-            elif passo1 == 7 or passo1 == 24 :
-                para1= semJogarRoude(passo1,1)
-
-            elif passo1 == 10: 
-                print("Jogador 2 Chegou ao Carnaval do Rio de Janeiro após tomar uma e convidar Jogador 1")
-                print("Trocar de lugar entre os jogadores.")
-
-                als = passo1
-                passo1 = passo2
-                passo2 = als
-            
-            elif passo1 == 18:
-                print("Jogador 1 Chegou à Bahia, Terra da arte.")
-                print("Por isso, cante ou volte duas casas.\n(S)Sim, eu canto(N)Não \n:")
-                R = input ()
-            
-                if R.upper() == "S":
-                    print("Pode continua")
-                elif R.upper() =="N":
-                    print("Que pena")
-                    passo1 -= 2
-            
-                else:
-                    print("Se escapou da Bahia e teve que ir para Minas Gerais.(5)")
-                    passo1 = 5
-
-
-        placarDentoJogo(passo1,passo2)
-
-        time.sleep(1.5)
-        limparTela()
-
-        #Para reduzi
-        if para2 > 0:
-            print("Jogador 1 perdeu este turno!")
-            para2 -= 1
+        if passo2 < 25:
+            if para2 > 0:
+                print("Jogador 2 perdeu este turno!")
+                para2 -= 1
         
-        else:
-            passo2 += rolaDado(1,6)
-            placarDentoJogo(passo1,passo2) 
+            else:
+                passo2 += rolaDado(1,6)
+                placarDentoJogo(passo1,passo2) 
                 
-            limparTela()
-            if passo2 not in (7, 10, 18, 24):
-                passo2 += efeitoCasa(passo2,2,turnoPerdido )
+                limparTela()
+                if passo2 not in (7, 10, 18, 24):
+                    passo2 += efeitoCasa(passo2,2)
         
-            elif passo2 == 7 or passo2 == 24 :
-                para2= semJogarRoude(passo2,2)
+                elif passo2 == 7 or passo2 == 24 :
+                    para2= semJogarRoude(passo2,2)
 
-            elif passo2 == 10: 
-                print("Jogador 2 Chegou ao Carnaval do Rio de Janeiro após tomar uma e convidar Jogador 1")
-                print("Trocar de lugar entre os jogadores.")
+                elif passo2 == 10: 
+                    print("Jogador 2 Chegou ao Carnaval do Rio de Janeiro após tomar uma e convidar Jogador 1")
+                    print("Trocar de lugar entre os jogadores.")
                             
-                als = passo1
-                passo1 = passo2
-                passo2 = als
+                    als = passo1
+                    passo1 = passo2
+                    passo2 = als
 
-            elif passo2 == 18:
-                print("Jogador 1 Chegou à Bahia, Terra da arte.")
-                print("Por isso, cante ou volte duas casas.\n(S)Sim, eu canto(N)Não \n:")
-                R = input ()
+                elif passo2 == 18:
+                    print("Jogador 2 Chegou à Bahia, Terra da arte.")
+                    print("Por isso, cante ou volte duas casas.\n(S)Sim, eu canto(N)Não \n:")
+                    R = input ()
 
-                if R.upper() == "S":
-                    print("Pode continua")
-                elif R.upper() =="N":
-                    print("Que pena")
-                    passo2 -= 2
+                    if R.upper() == "S":
+                        print("Pode continua")
+                    elif R.upper() =="N":
+                        print("Que pena")
+                        passo2 -= 2
 
-                else:
-                    print("Se escapou da Bahia e teve que ir para Minas Gerais.(5)")
-                    passo2 = 5
+                    else:
+                        print("Se escapou da Bahia e teve que ir para Minas Gerais.(5)")
+                        passo2 = 5
 
 
-        placarDentoJogo(passo1,passo2)    
-        time.sleep(1.5)
-        limparTela()
+            placarDentoJogo(passo1,passo2)    
+            time.sleep(1.5)
+            limparTela()
+
+    if passo1 >= 25:
+        print("Jogador 1 ganhou o jogo!")
+        
+    if passo2 >= 25:
+        print("Jogador 2 ganhou o jogo!")
 
 
 controle = 0
