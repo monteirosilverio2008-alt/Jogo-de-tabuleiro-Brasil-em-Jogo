@@ -153,6 +153,8 @@ def efeitoCasa(valorCasa,jogado):
     
     elif valorCasa >= 25:
         print("{} Ganhou o jogo".format(jogado))
+
+    time.sleep(1)
     return retor
 
 def semJogarRoude(valorCasa,Jodador):
