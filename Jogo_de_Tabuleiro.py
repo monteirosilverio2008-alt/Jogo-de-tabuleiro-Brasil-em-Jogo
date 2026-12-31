@@ -204,12 +204,28 @@ def inicioJogo():
                 para1= semJogarRoude(passo1,1)
 
             elif passo1 == 10: 
-                print("Jogador 1 Chegou ao Carnaval do Rio de Janeiro após tomar uma e convidar Jogador 2")
+                print("Jogador 2 Chegou ao Carnaval do Rio de Janeiro após tomar uma e convidar Jogador 1")
                 print("Trocar de lugar entre os jogadores.")
 
                 als = passo1
                 passo1 = passo2
                 passo2 = als
+            
+            elif passo1 == 18:
+                print("Jogador 1 Chegou à Bahia, Terra da arte.")
+                print("Por isso, cante ou volte duas casas.\n(S)Sim, eu canto(N)Não \n:")
+                R = input ()
+            
+                if R.upper() == "S":
+                    print("Pode continua")
+                elif R.upper() =="N":
+                    print("Que pena")
+                    passo1 -= 2
+            
+                else:
+                    print("Se escapou da Bahia e teve que ir para Minas Gerais.(5)")
+                    passo1 = 5
+
 
         placarDentoJogo(passo1,passo2)
 
@@ -232,7 +248,7 @@ def inicioJogo():
             elif passo2 == 7 or passo2 == 24 :
                 para2= semJogarRoude(passo2,2)
 
-            elif passo1 == 10: 
+            elif passo2 == 10: 
                 print("Jogador 2 Chegou ao Carnaval do Rio de Janeiro após tomar uma e convidar Jogador 1")
                 print("Trocar de lugar entre os jogadores.")
                             
@@ -240,14 +256,20 @@ def inicioJogo():
                 passo1 = passo2
                 passo2 = als
 
-            elif passo1 == 18:
+            elif passo2 == 18:
                 print("Jogador 1 Chegou à Bahia, Terra da arte.")
                 print("Por isso, cante ou volte duas casas.\n(S)Sim, eu canto(N)Não \n:")
                 R = input ()
 
                 if R.upper() == "S":
                     print("Pode continua")
-                elif
+                elif R.upper() =="N":
+                    print("Que pena")
+                    passo2 -= 2
+
+                else:
+                    print("Se escapou da Bahia e teve que ir para Minas Gerais.(5)")
+                    passo2 = 5
 
 
         placarDentoJogo(passo1,passo2)    
