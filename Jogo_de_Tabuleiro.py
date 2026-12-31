@@ -42,7 +42,7 @@ def rolaDado(min ,max):
     print("Número sorteado: {}".format(d) )    
     return d
 
-def efeitoCasa(valorCasa,jogado,C):
+def efeitoCasa(valorCasa,jogado):
     retor=0
     if valorCasa == 1:
         print("Tomar um Chimarrão jogador {0},para esquentar no Rio Grande do Sul.".format(jogado) )
@@ -197,31 +197,62 @@ def inicioJogo():
             placarDentoJogo(passo1,passo2) 
         
             limparTela()
-            if passo1 !=7 and passo1 !=18 and passo1 == 20:
-                passo1 += efeitoCasa(passo1,1,turnoPerdido )
+            if passo1 not in (7, 10, 18, 24):
+                passo1 += efeitoCasa(passo1,1)
 
-            elif passo1 == 7 or passo1 == 18 :
+            elif passo1 == 7 or passo1 == 24 :
                 para1= semJogarRoude(passo1,1)
+
+            elif passo1 == 10: 
+                print("Jogador 1 Chegou ao Carnaval do Rio de Janeiro após tomar uma e convidar Jogador 2")
+                print("Trocar de lugar entre os jogadores.")
+
+                als = passo1
+                passo1 = passo2
+                passo2 = als
+
+        placarDentoJogo(passo1,passo2)
+
+        time.sleep(1.5)
+        limparTela()
+
+        #Para reduzi
+        if para2 > 0:
+            print("Jogador 1 perdeu este turno!")
+            para2 -= 1
+        
+        else:
+            passo2 += rolaDado(1,6)
+            placarDentoJogo(passo1,passo2) 
                 
+            limparTela()
+            if passo2 not in (7, 10, 18, 24):
+                passo2 += efeitoCasa(passo2,2,turnoPerdido )
         
+            elif passo2 == 7 or passo2 == 24 :
+                para2= semJogarRoude(passo2,2)
 
-        placarDentoJogo(passo1,passo2)
+            elif passo1 == 10: 
+                print("Jogador 2 Chegou ao Carnaval do Rio de Janeiro após tomar uma e convidar Jogador 1")
+                print("Trocar de lugar entre os jogadores.")
+                            
+                als = passo1
+                passo1 = passo2
+                passo2 = als
 
+            elif passo1 == 18:
+                print("Jogador 1 Chegou à Bahia, Terra da arte.")
+                print("Por isso, cante ou volte duas casas.\n(S)Sim, eu canto(N)Não \n:")
+                R = input ()
+
+                if R.upper() == "S":
+                    print("Pode continua")
+                elif
+
+
+        placarDentoJogo(passo1,passo2)    
         time.sleep(1.5)
         limparTela()
-
-        passo2 += rolaDado(1,6)
-        placarDentoJogo(passo1,passo2) 
-        
-        limparTela()
-        if passo2 !=7 and passo2 !=10 :
-            passo2 += efeitoCasa(passo1,1,turnoPerdido )
-
-        placarDentoJogo(passo1,passo2)
-        
-        time.sleep(1.5)
-        limparTela()    
-            
 
 
 controle = 0
