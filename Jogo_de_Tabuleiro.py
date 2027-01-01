@@ -2,6 +2,7 @@ import os
 import time
 import random
 
+
 def titulo():
     print("="*30)
     print(f"{10*' '}Brasil em Jogo")
